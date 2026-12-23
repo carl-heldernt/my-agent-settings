@@ -1,4 +1,4 @@
-# 方案 B｜Windows 11 安裝 Herdr App 並連接 WSL 2
+# Windows 11 安裝 Herdr App 並連接 WSL 2
 
 在 Windows 操作 Herdr 桌面介面，在 Ubuntu 執行 Git、Codex、Antigravity（agy）和 Claude Code。保留 Windows 的 `This computer`，另外加入一台叫做 `wsl` 的 Machine。連線走本機 `wsl.exe`，不需要 SSH Server、開放連接埠或 WSLg。
 
