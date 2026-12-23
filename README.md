@@ -141,3 +141,40 @@ reason.
 - Treat `frontmatter.status` as the source of truth.
 - Keep the filename prefix synchronized with `frontmatter.status`.
 - Treat `<slug>` as the stable task identity across status changes.
+
+## Herdr Core coordination
+
+Run `bash scripts/deploy-global.sh` to link the shared
+[herdr skill](shared/skills/herdr/SKILL.md) into Codex, Claude Code and
+Antigravity. Restart the relevant CLI to pick up new skills. No Herdr
+installation is required for ordinary work. Existing handoff skills and
+commit hooks keep their roles. The shared skill needs no generated copies.
+
+Open two agent tabs in the same Herdr space and workspace. In Codex, use
+`codex --no-daemon` if starting manually. Ask the agent to use the herdr
+skill to find the Antigravity peer and request a read-only test reply
+tagged R1. Verify the sender and tag. If multiple peers match, expect a
+question before sending. Without Herdr, use the normal handoff workflow.
+
+### Optional Codex rules on Linux
+
+Review [herdr.rules](tools/codex/global/rules/herdr.rules) separately.
+Global deployment leaves installed rules untouched. The discovery prefix
+allows unsandboxed execution including trailing arguments. Other listed
+commands request review, which may be automated. This is not a complete
+allowlist. A prompt alone may still leave socket access blocked.
+
+From the repository root, check decisions before installation:
+
+```bash
+policy=tools/codex/global/rules/herdr.rules
+codex execpolicy check --pretty -r "$policy" -- hc ls --table
+codex execpolicy check --pretty -r "$policy" -- hc send example test
+```
+
+Expect allow then prompt. Include existing rules with additional `-r`
+arguments to test combined decisions. To opt in, copy the reviewed file
+to `~/.codex/rules/herdr.rules` and restart Codex. If the file already
+exists, compare it first and preserve local changes. Never grant blanket
+access to hc. To roll back a new installation, move that copy outside
+the rules directory and restart Codex.

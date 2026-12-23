@@ -54,3 +54,7 @@ for skill_dir in "$ROOT_DIR"/tools/antigravity/skills/*; do
   safe_link "$skill_dir" "$HOME/.gemini/antigravity-cli/skills/$(basename "$skill_dir")"
 done
 
+# All three CLIs use the same Herdr Core protocol. Keep policy opt-in.
+for skills in "$HOME/.codex/skills" "$HOME/.claude/skills" "$HOME/.gemini/antigravity-cli/skills"; do
+  safe_link "$ROOT_DIR/shared/skills/herdr" "$skills/herdr"
+done
