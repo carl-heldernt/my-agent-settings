@@ -1,0 +1,24 @@
+# Optional user policy. Review before installing. Prefixes allow trailing args.
+prefix_rule(
+    pattern = ["hc", "ls", "--table"],
+    decision = "allow",
+    justification = "Allow Herdr terminal discovery.",
+)
+
+prefix_rule(
+    pattern = ["hc", ["get", "read", "send", "wait"]],
+    decision = "prompt",
+    justification = "Review cross-agent communication and terminal access.",
+)
+
+prefix_rule(
+    pattern = ["hc", ["run", "exec", "kill", "rm", "interrupt", "keys"]],
+    decision = "prompt",
+    justification = "Review external execution and terminal management.",
+)
+
+prefix_rule(
+    pattern = ["hc", ["file", "put", "server", "machine"]],
+    decision = "prompt",
+    justification = "Review Herdr file and infrastructure operations.",
+)
